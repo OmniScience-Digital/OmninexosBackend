@@ -2,9 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createQuoteSyncEscalator } from './xero.escalator';
+import { xeroServerEnv, xeroConnectUri } from './xero.serverEnv';
 import { xeroEscalationAssignees, xeroTagComment } from './xero.assignees';
 
-const setup = (over: { tokenActive?: boolean; assignees?: number[] } = {}) => {
+const setup = (over: { tokenActive?: boolean; assignees?: number[]; env?: string } = {}) => {
   const created: { title: string; description: string; assignees: number[] }[] = [];
   const state = { tokenActive: over.tokenActive ?? false };
   const esc = createQuoteSyncEscalator({
@@ -12,6 +13,8 @@ const setup = (over: { tokenActive?: boolean; assignees?: number[] } = {}) => {
       void created.push({ title, description, assignees }),
     tokenOutageActive: () => state.tokenActive,
     assignees: () => over.assignees ?? [11, 22],
+    serverEnv: () => over.env ?? 'Test',
+    connectUri: () => 'https://api.example.com/api/v1/xero/connect',
     now: () => new Date('2026-11-10T06:00:00.000Z'),
   });
   return { esc, created, state };
@@ -79,4 +82,36 @@ test('the tag comment @mentions every user, then says what it is for', () => {
     { text: 'Xero escalation: please take a look.' },
   ]);
   assert.deepEqual(xeroTagComment([]), [{ text: 'Xero escalation: please take a look.' }]);
+});
+
+test('the title names the server environment', async () => {
+  const prod = setup({ env: 'Production' });
+  await prod.esc.raise(new Error('x'));
+  assert.equal(prod.created[0].title, 'Xero Production Server quotes are failing to sync');
+  assert.match(prod.created[0].description, /Server environment: Production/);
+  const test_ = setup({ env: 'Test' });
+  await test_.esc.raise(new Error('x'));
+  assert.equal(test_.created[0].title, 'Xero Test Server quotes are failing to sync');
+});
+
+test('NODE_ENV maps to Production / Test', () => {
+  const e = (v?: string) => ({ NODE_ENV: v }) as unknown as NodeJS.ProcessEnv;
+  assert.equal(xeroServerEnv(e('production')), 'Production');
+  assert.equal(xeroServerEnv(e('development')), 'Test');
+  assert.equal(xeroServerEnv(e()), 'Unknown');
+});
+
+test('the description includes the Xero connect URI from CONNECT_URI', async () => {
+  const { esc, created } = setup();
+  await esc.raise(new Error('x'));
+  assert.match(
+    created[0].description,
+    /Xero connect URI: https:\/\/api\.example\.com\/api\/v1\/xero\/connect/
+  );
+  const e = (v?: string) => ({ CONNECT_URI: v }) as unknown as NodeJS.ProcessEnv;
+  assert.equal(
+    xeroConnectUri(e(' https://h.io/api/v1/xero/connect ')),
+    'https://h.io/api/v1/xero/connect'
+  );
+  assert.equal(xeroConnectUri(e()), undefined);
 });

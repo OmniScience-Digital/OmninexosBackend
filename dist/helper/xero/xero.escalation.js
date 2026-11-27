@@ -1,4 +1,4 @@
-// src/helper/xero/xero.escalation.ts  (NEW FILE)
+// src/helper/xero/xero.escalation.ts
 // XERO ESCALATION: the ClickUp escalation task for Xero problems, with the users in
 // xero_excalation_a / xero_excalation_b tagged on it. Deliberately self-contained: it does not import or change
 // token.helper.ts or clickUpfetch.service.ts, so it cannot clash with changes made to those files.
@@ -7,6 +7,7 @@ import logger from "../../utils/logger.js";
 import { clickupFetch } from "../../services/clickup.throttle.js";
 import { xeroEscalationAssignees, xeroTagComment } from "./xero.assignees.js";
 import { createQuoteSyncEscalator } from "./xero.escalator.js";
+import { xeroServerEnv, xeroConnectUri } from "./xero.serverEnv.js";
 const API = "https://api.clickup.com/api/v2";
 const headers = () => ({
     Authorization: process.env.CLICKUP_API_TOKEN,
@@ -56,6 +57,8 @@ const escalator = createQuoteSyncEscalator({
     // the token one, one per outage.
     tokenOutageActive: () => false,
     assignees: () => xeroEscalationAssignees(),
+    serverEnv: () => xeroServerEnv(),
+    connectUri: () => xeroConnectUri(),
 });
 export const raiseQuoteSyncEscalation = (err) => escalator.raise(err);
 export const markQuoteSyncHealthy = () => escalator.markHealthy();

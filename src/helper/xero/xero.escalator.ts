@@ -7,6 +7,10 @@ export interface QuoteEscalatorDeps {
   /** True while the separate "Xero refresh token is invalid" escalation is already open. */
   tokenOutageActive(): boolean;
   assignees(): number[];
+  /** 'Production' | 'Test' | 'Unknown' - the server raising the escalation. */
+  serverEnv?: () => string;
+  /** Link to re-connect Xero (CONNECT_URI in .env), if configured. */
+  connectUri?: () => string | undefined;
   now?: () => Date;
 }
 
@@ -20,11 +24,19 @@ export function createQuoteSyncEscalator(deps: QuoteEscalatorDeps) {
       raised = true;
       const reason = String((err as { message?: string })?.message ?? err).slice(0, 500);
       const at = (deps.now?.() ?? new Date()).toISOString();
+      const env = deps.serverEnv?.() ?? 'Unknown';
+      const connectUri = deps.connectUri?.();
+      const title =
+        env === 'Unknown'
+          ? 'Xero quotes are failing to sync'
+          : `Xero ${env} Server quotes are failing to sync`;
       await deps.create(
-        'Xero quotes are failing to sync',
-        `The quote poll failed at ${at}.\n\nReason: ${reason}\n\n` +
+        title,
+        `Server environment: ${env}\n` +
+          `Xero connect URI: ${connectUri ?? 'CONNECT_URI is not set in .env'}\n\n` +
+          `The quote poll failed at ${at}.\n\nReason: ${reason}\n\n` +
           `Quotes will not reach ClickUp until this is fixed. Check the Xero connection ` +
-          `(/api/v1/xero/connect) and the server logs. One task is raised per outage; ` +
+          `(connect URI above) and the server logs. One task is raised per outage; ` +
           `a new one is raised only after quotes have synced successfully again.`,
         deps.assignees()
       );
