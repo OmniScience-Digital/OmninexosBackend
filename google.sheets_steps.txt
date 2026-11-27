@@ -1,0 +1,32 @@
+Here are the steps. They take about 15 minutes.
+
+**In Google Drive**
+1. Upload the tracker, open it with Google Sheets, then choose File, then **Save as Google Sheets**. Keep the original `.xlsx` as a backup.
+2. Make a **copy** of that sheet for testing (File, then Make a copy). Use the copy first and the real one later.
+3. Find the sheet ID in the address bar: `docs.google.com/spreadsheets/d/`**`THIS-PART`**`/edit`.
+
+**In Google Cloud** (console.cloud.google.com)
+4. Create a project, for example "omni-nexos".
+5. Go to APIs & Services, then Library, search for **Google Sheets API** and click Enable.
+6. Go to IAM & Admin, then Service Accounts, then Create. Name it "omni-nexos-sheets" and skip the optional role steps.
+7. Open that service account, go to Keys, then Add key, then Create new key, choose **JSON**. A file downloads. That file is the robot's password, so treat it as secret.
+8. Copy the service account's email address, which looks like `omni-nexos-sheets@your-project.iam.gserviceaccount.com`.
+
+**Back in the Google Sheet**
+9. Click Share, paste that email, set it to **Editor**, untick "Notify", and share.
+10. Protect row 1: Data, then Protect sheets and ranges, and set row 1 to warn before editing. The labels are the system's keys.
+
+**On your server**
+11. Add three lines to the backend `.env`. These are the names I'll use:
+    - `GOOGLE_SHEET_ID`: the ID from step 3.
+    - `GOOGLE_SHEET_TAB`: `Overview`.
+    - `GOOGLE_SERVICE_ACCOUNT_B64`: the JSON key file converted to one line. On your Mac, run `base64 -i yourkey.json | tr -d '\n'` and paste the result. One line avoids Docker problems with multi-line values.
+12. Delete the downloaded key file afterwards. Don't commit it to git, and **don't paste it into this chat**.
+13. One new package is needed, installed once: `npm install googleapis`.
+
+**Things that can go wrong**
+- **Step 7 blocked:** if Google Workspace blocks key creation, your admin has a policy called "disable service account key creation" that has to be switched off.
+- **Step 9 blocked:** if it refuses to share with the email, an admin has to allow sharing outside your organization.
+- **Later "permission denied" in the dry run:** that always means the sheet wasn't shared with the service account's exact email.
+
+Send me the sheet ID and the tab name, and I'll build it. The key stays with you.
