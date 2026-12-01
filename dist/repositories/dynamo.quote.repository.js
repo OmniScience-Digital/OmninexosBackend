@@ -1,8 +1,9 @@
-// src/repositories/dynamo.quote.repository.ts  (MODIFIED - search "JOBCARD" for the addition)
+// src/repositories/dynamo.quote.repository.ts  (MODIFIED - search "JOBCARD" and "SHEETS" for the additions)
 import "dotenv/config";
 import { QueryCommand, PutItemCommand, UpdateItemCommand, ScanCommand, } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
 import { dynamoClient } from "../services/dynamo.service.js";
+import { notifyQuoteChanged } from "../helper/sheets/sheet.trigger.js"; // SHEETS
 const QUOTE_TABLE = process.env.XERO_QUOTE_TABLE;
 export async function getQuoteByNumber(quoteNumber) {
     const params = {
@@ -30,6 +31,7 @@ export const createQuote = async (quoteItem) => {
         TableName: QUOTE_TABLE,
         Item: marshall(quoteItem),
     }));
+    notifyQuoteChanged(quoteItem?.quoteId); // SHEETS: queue a write to the Google Sheet tracker
     return quoteItem;
 };
 export const updateQuote = async (pkId, updates) => {
@@ -57,7 +59,10 @@ export const updateQuote = async (pkId, updates) => {
         ReturnValues: "ALL_NEW",
     };
     const result = await dynamoClient.send(new UpdateItemCommand(params));
-    return result.Attributes ? unmarshall(result.Attributes) : null;
+    const saved = result.Attributes ? unmarshall(result.Attributes) : null;
+    if (saved)
+        notifyQuoteChanged(saved.quoteId); // SHEETS: queue a write to the Google Sheet tracker
+    return saved;
 };
 // JOBCARD: new function, used by src/scripts/backfillJobCards.ts (ScanCommand import above is also new)
 /** All quotes with the given Xero status (e.g. 'ACCEPTED'). A full scan, so for one-off jobs like the job card backfill only. */
