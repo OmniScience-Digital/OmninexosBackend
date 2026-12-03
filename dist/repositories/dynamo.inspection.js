@@ -1,6 +1,6 @@
 import { PutItemCommand } from '@aws-sdk/client-dynamodb';
 import logger from '../utils/logger.js';
-import { dynamoClient } from '../services/dynamo.service.js';
+import { dynamoClient } from '../services/dynamo/dynamo.service.js';
 const INSPECTION_TABLE = process.env.INSPECTION_TABLE;
 export async function insertInspectionService({ text, attachments, name, }) {
     const now = new Date().toISOString(); // for createdAt / updatedAt

@@ -7,7 +7,7 @@
 import "dotenv/config";
 import { listQuotesByStatus } from "../repositories/dynamo.quote.repository.js";
 import { ensureJobCardForQuote, jobCardsEnabled } from "../repositories/dynamo.jobcard.repository.js";
-import { getJobCardTaskId } from "../services/xero.quote.service.js";
+import { getJobCardTaskId } from "../services/xero/xero.quote.service.js";
 async function main() {
     const dry = process.argv.includes("--dry");
     if (!jobCardsEnabled()) {

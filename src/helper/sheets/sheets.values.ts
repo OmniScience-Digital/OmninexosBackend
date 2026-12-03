@@ -29,15 +29,30 @@ export const baseQuoteNumber = (raw: unknown): string =>
     .trim()
     .toUpperCase();
 
-/** Unique, non-empty item codes from the quote lines, in order: "PMDD, TSS - Black, Train-MS". */
-export function itemCodes(lines: unknown): string {
-  if (!Array.isArray(lines)) return '';
-  const out: string[] = [];
+const codeKey = (s: unknown): string =>
+  String(s ?? '')
+    .toUpperCase()
+    .replace(/[\s_]+/g, '');
+
+/**
+ * The payment terms: the DESCRIPTION of the quote line whose item code is the payment-terms code.
+ * Codes are compared ignoring case, spaces and underscores. Returns '' when there is no such line,
+ * the line has no description, or no code is configured: the cell is then left alone.
+ */
+export function paymentTermsDescription(
+  lines: unknown,
+  itemCode: string | null | undefined
+): string {
+  if (!itemCode || !Array.isArray(lines)) return '';
+  const want = codeKey(itemCode);
   for (const l of lines) {
-    const code = String((l as { ItemCode?: unknown })?.ItemCode ?? '').trim();
-    if (code && !out.includes(code)) out.push(code);
+    const line = l as { ItemCode?: unknown; Description?: unknown };
+    if (codeKey(line?.ItemCode) === want) {
+      const text = String(line?.Description ?? '').trim();
+      if (text) return text;
+    }
   }
-  return out.join(', ');
+  return '';
 }
 
 /** The expiry as a calendar date "2026-02-24". Read in Johannesburg time so a server in another zone cannot shift the day. */
@@ -55,7 +70,10 @@ export function dateSerial(ymd: string): number {
 
 const str = (v: unknown): string => (v === null || v === undefined ? '' : String(v).trim());
 
-export function desiredValues(q: QuoteRecord): Partial<Record<FieldTag, string | number>> {
+export function desiredValues(
+  q: QuoteRecord,
+  paymentTermsCode?: string | null
+): Partial<Record<FieldTag, string | number>> {
   const out: Partial<Record<FieldTag, string | number>> = {};
   const set = (tag: FieldTag, v: string | number | null) => {
     if (v !== null && v !== '') out[tag] = v;
@@ -70,6 +88,6 @@ export function desiredValues(q: QuoteRecord): Partial<Record<FieldTag, string |
   );
   set('PO Number', str(q.PoNumber));
   set('Business Unit', str(q.businessUnitvalue));
-  set('ItemCode', itemCodes(q.lineItems));
+  set('ItemCode', paymentTermsDescription(q.lineItems, paymentTermsCode)); // column K: the payment terms
   return out;
 }

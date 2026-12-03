@@ -1,8 +1,8 @@
 import logger from "../utils/logger.js";
 import { parseCommentEvent, verifyClickUpSignature } from "../helper/ticket/clickup.webhook.js";
 import { ticketFlowEnabled } from "../helper/ticket/ticket.config.js";
-import { syncTicketByTaskId } from "../services/ticket.sync.service.js";
-import { ticketSyncDeps } from "../services/ticket.deps.js";
+import { syncTicketByTaskId } from "../services/tickets/ticket.sync.service.js";
+import { ticketSyncDeps } from "../services/tickets/ticket.deps.js";
 export const ticketWebhookController = async (req, res) => {
     const secret = process.env.CLICKUP_WEBHOOK_SECRET;
     if (!secret) {

@@ -5,7 +5,7 @@
 //      already in the sheet). Its ID gets stamped on the first update.
 //   3. Otherwise the quote is new: it goes in the next free row.
 // Two possible rows is never guessed: it is reported and skipped.
-import { FIRST_DATA_ROW } from './sheets.config';
+import { FIRST_DATA_ROW, TEMPLATE_MARKER } from './sheets.config';
 import type { ColumnMap } from './sheets.labels';
 import { baseQuoteNumber, type CellValue } from './sheets.values';
 
@@ -48,17 +48,38 @@ export function findRow(
   return { kind: 'append' };
 }
 
-/** The row after the last one that holds a quote number or ID (never above the first data row). */
-export function nextFreeRow(
+/** The row (1-based) whose Quote Nr cell says TEMPLATE, or null. */
+export function findTemplateRow(
   rows: readonly (readonly CellValue[])[],
-  map: Pick<ColumnMap, 'cols' | 'idCol'>
-): number {
-  const nrCol = map.cols['Quote Nr'] as number;
-  let last = FIRST_DATA_ROW - 1;
-  for (let i = FIRST_DATA_ROW - 1; i < rows.length; i++) {
-    const row = rows[i] ?? [];
-    if (cellText(row[nrCol]) !== '' || (map.idCol !== null && cellText(row[map.idCol]) !== ''))
-      last = i + 1;
-  }
-  return last + 1;
+  map: Pick<ColumnMap, 'cols'>
+): number | null {
+  const nr = map.cols['Quote Nr'];
+  if (nr === undefined) return null;
+  for (let i = FIRST_DATA_ROW - 1; i < rows.length; i++)
+    if (cellText(rows[i]?.[nr]).toUpperCase() === TEMPLATE_MARKER) return i + 1;
+  return null;
+}
+
+/**
+ * Where a NEW quote goes: always at the top.
+ *  - template: a blank TEMPLATE row exists. The new row is inserted directly below it and copies it, so the
+ *    checkboxes, formulas, drop-downs and the monthly timing value start right and the template is never used.
+ *  - top: no template. The new row is inserted at the first data row and copies the current top row as it is.
+ *  - empty: the first data row is empty, so the quote simply goes there.
+ */
+export type NewRowPlan =
+  | { mode: 'template'; insertAt: number; sourceRow: number }
+  | { mode: 'top'; insertAt: number; sourceRow: number }
+  | { mode: 'empty'; insertAt: number };
+
+export function planNewRow(
+  rows: readonly (readonly CellValue[])[],
+  map: Pick<ColumnMap, 'cols'>
+): NewRowPlan {
+  const template = findTemplateRow(rows, map);
+  if (template !== null) return { mode: 'template', insertAt: template + 1, sourceRow: template };
+  const top = rows[FIRST_DATA_ROW - 1] ?? [];
+  if (top.some((c) => cellText(c) !== ''))
+    return { mode: 'top', insertAt: FIRST_DATA_ROW, sourceRow: FIRST_DATA_ROW };
+  return { mode: 'empty', insertAt: FIRST_DATA_ROW };
 }

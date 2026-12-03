@@ -4,7 +4,7 @@
 // token.helper.ts or clickUpfetch.service.ts, so it cannot clash with changes made to those files.
 import "dotenv/config";
 import logger from "../../utils/logger.js";
-import { clickupFetch } from "../../services/clickup.throttle.js";
+import { clickupFetch } from "../../services/clickup/clickup.throttle.js";
 import { xeroEscalationAssignees, xeroTagComment } from "./xero.assignees.js";
 import { createQuoteSyncEscalator } from "./xero.escalator.js";
 import { xeroServerEnv, xeroConnectUri } from "./xero.serverEnv.js";

@@ -37,6 +37,17 @@ export const SHEET_FONT = 'Arial';
 export const SHEET_FONT_SIZE = 10;
 export const EXPIRY_DATE_PATTERN = 'd mmmm yyyy'; // shows 2026-12-14 as "14 December 2026" (the cell stays a real date)
 
+/**
+ * Payment terms: every quote carries one dedicated line in Xero; column K gets that line's DESCRIPTION.
+ * The line is found by its item code, set in .env as PAYMENT_TERMS_ITEM_CODE (case, spaces and underscores
+ * are ignored when comparing, so "00-001-0001_Rev_0" matches "00-001-0001_rev0").
+ */
+export const paymentTermsItemCode = (env: NodeJS.ProcessEnv = process.env): string | null =>
+  env.PAYMENT_TERMS_ITEM_CODE?.trim() || null;
+
+/** A row with this word in its Quote Nr cell is the blank template new quotes are copied from. Never used for a quote. */
+export const TEMPLATE_MARKER = 'TEMPLATE';
+
 export const FIRST_DATA_ROW = 3; // row 1 = labels, row 2 = headers
 export const SHEET_ZONE = 'Africa/Johannesburg';
 

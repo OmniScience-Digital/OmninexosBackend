@@ -6,7 +6,7 @@ import { ZodSchema } from 'zod';
 import { RequestHandler } from 'express';
 import { resolveRateLimit, RateLimitKey, RateLimitConfig } from './policyEngine';
 import logger from '../utils/logger';
-import { client } from '../services/redis.service';
+import { client } from '../services/redis/redis.service';
 
 export const apiKeyAuth = (): RequestHandler => (req, res, next) => {
   const key = req.headers['x-api-key'] as string;

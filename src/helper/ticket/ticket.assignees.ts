@@ -4,7 +4,7 @@
 // A name counts as "on ClickUp" when exactly one list member matches it (a whole word of their
 // ClickUp name, or the start of their email). No match, or more than one match, falls back to
 // Gleed, as agreed in the meeting. TICKET_ASSIGNEE_MAP can pin a name to a ClickUp user id.
-import type { ClickUpMember } from '../../services/ticket.clickup.service';
+import type { ClickUpMember } from '../../services/clickup/ticket.clickup.service';
 import type { ResolvedAssignee } from './ticket.format';
 
 const words = (s: string) =>

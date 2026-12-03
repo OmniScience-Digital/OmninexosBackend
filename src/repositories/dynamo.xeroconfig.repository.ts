@@ -6,7 +6,7 @@ import {
   ConditionalCheckFailedException,
 } from '@aws-sdk/client-dynamodb';
 import { marshall, unmarshall } from '@aws-sdk/util-dynamodb';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service';
 import logger from '../utils/logger';
 
 const CONFIG_TABLE = process.env.XERO_CONFIG_TABLE!;

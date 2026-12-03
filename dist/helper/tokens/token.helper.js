@@ -1,7 +1,7 @@
 // src/helper/tokens/token.helper.ts  (MODIFIED - search "XERO-API-ESCALATION" and "XERO-TAG")
 import { randomUUID } from "crypto";
 import { getXeroConfig, updateXeroConfig, acquireXeroLock, releaseXeroLock, XeroConfigConditionFailedError, } from "../../repositories/dynamo.xeroconfig.repository.js";
-import { decrypt, encrypt } from "../../services/encryption.service.js";
+import { decrypt, encrypt } from "../../services/auth/encryption.service.js";
 import { createXeroEscalationTask } from "../xero/xero.escalation.js"; // XERO-TAG: creates the task AND tags xero_excalation_a / _b
 import logger from "../../utils/logger.js";
 const TENANT_ID = process.env.XERO_TENANT_ID;

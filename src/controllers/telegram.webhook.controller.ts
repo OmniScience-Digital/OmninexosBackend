@@ -2,7 +2,7 @@
 import { Request, Response } from 'express';
 import crypto from 'crypto';
 import logger from '../utils/logger';
-import { handleTelegramUpdate } from '../services/telegram.webhook.service';
+import { handleTelegramUpdate } from '../services/telegram/telegram.webhook.service';
 
 /**
  * Telegram bot webhook. Telegram sends the secret you chose in setWebhook as the header

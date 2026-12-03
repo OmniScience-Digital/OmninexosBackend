@@ -2,13 +2,13 @@
 // TICKETING: runs the intake and sync services on their schedules.
 import { createWorker } from "../bull/bull.redis.js";
 import logger from "../utils/logger.js";
-import { clickUpTicketApi } from "../services/ticket.clickup.service.js";
-import { createEscalationTask } from "../services/clickUpfetch.service.js";
+import { clickUpTicketApi } from "../services/clickup/ticket.clickup.service.js";
+import { createEscalationTask } from "../services/clickup/clickUpfetch.service.js";
 import * as repo from "../repositories/dynamo.ticket.repository.js";
-import { processSubmittedTickets } from "../services/ticket.intake.service.js";
-import { syncOpenTickets } from "../services/ticket.sync.service.js";
-import { ticketCommonDeps, ticketSyncDeps } from "../services/ticket.deps.js";
-import { refreshRoster } from "../services/ticket.roster.service.js";
+import { processSubmittedTickets, } from "../services/tickets/ticket.intake.service.js";
+import { syncOpenTickets } from "../services/tickets/ticket.sync.service.js";
+import { ticketCommonDeps, ticketSyncDeps } from "../services/tickets/ticket.deps.js";
+import { refreshRoster } from "../services/tickets/ticket.roster.service.js";
 import { syncWindowOpen } from "../helper/ticket/cronHours.js";
 import { assigneeOverrides, getBusinessCalendar, missingFlowVars, missingRosterVars, notifyOnCreate, numberPad, rosterEnabled, ticketFlowEnabled, } from "../helper/ticket/ticket.config.js";
 const intakeDeps = () => ({

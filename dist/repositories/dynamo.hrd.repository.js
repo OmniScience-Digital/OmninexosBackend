@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { DynamoDBClient, ScanCommand, QueryCommand } from "@aws-sdk/client-dynamodb";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 const client = new DynamoDBClient({ region: process.env.AWS_REGION });
 const EMPLOYEE_TABLE = process.env.EMPLOYEE_TABLE;
 const MEDICAL_TABLE = process.env.MEDICAL_TABLE;

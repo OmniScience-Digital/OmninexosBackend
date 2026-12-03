@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { QueryCommand, PutItemCommand, DeleteItemCommand } from '@aws-sdk/client-dynamodb';
 import logger from '../utils/logger.js';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service.js';
 
 const TASK_TABLE = process.env.TASK_TABLE!;
 

@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import { DeleteItemCommand, PutItemCommand, QueryCommand } from '@aws-sdk/client-dynamodb';
 import logger from '../utils/logger.js';
-import { dynamoClient } from '../services/dynamo.service.js';
+import { dynamoClient } from '../services/dynamo/dynamo.service.js';
 const EMPLOYEE_TASK_TABLE = process.env.EMPLOYEE_TASKTABLE;
 export async function insertEmployeeTaskService({ employeeId, employeeName, taskType, documentType, documentIdentifier, clickupTaskId, }) {
     const now = new Date().toISOString();

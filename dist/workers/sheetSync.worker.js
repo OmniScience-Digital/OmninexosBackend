@@ -1,21 +1,22 @@
-// src/workers/sheetSync.worker.ts  
+// src/workers/sheetSync.worker.ts
 // SHEETS: runs the sheet sync jobs. Nothing happens unless GOOGLE_SHEET_ID, GOOGLE_SHEET_GID and
 // GOOGLE_SERVICE_ACCOUNT_B64 are set. Without GOOGLE_SHEET_MODE=live it only logs what it would write.
 import "dotenv/config";
 import logger from "../utils/logger.js";
 import { createWorker } from "../bull/bull.redis.js";
 import { enqueueSheetSync, scheduleSheetReconcile } from "../queues/sheetSync.queue.js";
-import { createSheetApi } from "../services/sheets.client.js";
-import { reconcileSheet, syncQuoteToSheet } from "../services/sheets.sync.service.js";
+import { createSheetApi } from "../services/sheets/sheets.client.js";
+import { reconcileSheet, syncQuoteToSheet, } from "../services/sheets/sheets.sync.service.js";
 import { getQuoteById, getQuoteByNumber } from "../repositories/dynamo.quote.repository.js";
 import { clearXeroApiEscalation, raiseXeroApiEscalation } from "../helper/tokens/token.helper.js";
 import { registerQuoteChangedHandler } from "../helper/sheets/sheet.trigger.js";
-import { WRITE_GAP_MS, missingSheetVars, sheetMode } from "../helper/sheets/sheets.config.js";
+import { WRITE_GAP_MS, missingSheetVars, paymentTermsItemCode, sheetMode, } from "../helper/sheets/sheets.config.js";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let api = null;
 const deps = (mode) => ({
     api: (api ?? (api = createSheetApi())),
     mode,
+    paymentTermsItemCode: paymentTermsItemCode(),
     getQuoteById: (id) => getQuoteById(id),
     getQuoteByNumber: (n) => getQuoteByNumber(n),
     enqueue: enqueueSheetSync,

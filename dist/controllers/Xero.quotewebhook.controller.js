@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import logger from "../utils/logger.js";
 import { getAccessToken } from "../helper/tokens/token.helper.js";
-import { handleQuoteStatuses } from "../services/xero.quote.service.js";
+import { handleQuoteStatuses } from "../services/xero/xero.quote.service.js";
 const TENANT_ID = process.env.XERO_TENANT_ID;
 /**
  * Xero QUOTE webhook receiver.

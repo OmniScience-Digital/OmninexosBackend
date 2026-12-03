@@ -1,7 +1,7 @@
 import logger from "../utils/logger.js";
-import { getClickUpTask } from "../services/clickUpfetch.service.js";
+import { getClickUpTask } from "../services/clickup/clickUpfetch.service.js";
 import { getQuoteByNumber, updateQuote } from "../repositories/dynamo.quote.repository.js";
-import { extractQuoteName, updateClickUpTaskStatus, uploadAttachmentToClickUpTask, getJobCardTaskId, } from "../services/xero.quote.service.js";
+import { extractQuoteName, updateClickUpTaskStatus, uploadAttachmentToClickUpTask, getJobCardTaskId, } from "../services/xero/xero.quote.service.js";
 export const BUSINESS_UNIT_FIELD_ID = "fdf29394-d070-4384-863c-9f2f5885061f";
 export const PURCHASE_ORDER_NUMBER_FIELD_ID = "7830276e-f1bb-4efc-8e87-e34693cbd712";
 const CUSTOMER_FIELD_ID = "b1b8b307-162d-46b6-8dbb-6e995d1130bc";

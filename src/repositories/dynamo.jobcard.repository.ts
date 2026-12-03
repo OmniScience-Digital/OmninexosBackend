@@ -2,7 +2,7 @@
 import 'dotenv/config';
 import { PutItemCommand, UpdateItemCommand } from '@aws-sdk/client-dynamodb';
 import { marshall } from '@aws-sdk/util-dynamodb';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service';
 import { buildJobCardItem } from '../helper/jobcard/jobcard.helper';
 
 /** Job cards are only written once JOBCARD_TABLE (the Amplify JobCard table name) is configured. */

@@ -1,13 +1,13 @@
 import { Request, Response } from 'express';
 import logger from '../utils/logger';
-import { getClickUpTask } from '../services/clickUpfetch.service';
+import { getClickUpTask } from '../services/clickup/clickUpfetch.service';
 import { getQuoteByNumber, updateQuote } from '../repositories/dynamo.quote.repository';
 import {
   extractQuoteName,
   updateClickUpTaskStatus,
   uploadAttachmentToClickUpTask,
   getJobCardTaskId,
-} from '../services/xero.quote.service';
+} from '../services/xero/xero.quote.service';
 import { ClickUpTaskResponse } from '../schema/xero.schema';
 
 export const BUSINESS_UNIT_FIELD_ID = 'fdf29394-d070-4384-863c-9f2f5885061f';

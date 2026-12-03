@@ -1,4 +1,4 @@
-// src/helper/sheets/sheets.labels.ts  
+// src/helper/sheets/sheets.labels.ts
 // SHEETS: finds each column by the label text in row 1, never by its letter, so inserting or moving
 // columns cannot make the system write to the wrong one. A label that is missing or appears twice is
 // never guessed: that column is simply not written, and the problem is reported.
@@ -7,6 +7,7 @@ const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
 const CANON = new Map([
     ...FIELD_TAGS.map((t) => [norm(t), t]),
     [norm(ID_TAG), ID_TAG],
+    [norm("Payment Terms"), "ItemCode"], // the same column, under its clearer name
 ]);
 /** 0 -> "A", 25 -> "Z", 26 -> "AA". */
 export function colLetter(index) {

@@ -5,7 +5,7 @@
 import "dotenv/config";
 import { GetItemCommand, QueryCommand, ScanCommand, UpdateItemCommand, } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 import { INDEX, table } from "../helper/ticket/ticket.config.js";
 const isConditionFailed = (e) => e?.name === "ConditionalCheckFailedException";
 export async function getTicket(id) {

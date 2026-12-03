@@ -1,8 +1,8 @@
 import crypto from 'crypto';
 import { Request, Response } from 'express';
 import logger from '../utils/logger';
-import xeroService from '../services/xero.service';
-import { encrypt } from '../services/encryption.service';
+import xeroService from '../services/xero/xero.service';
+import { encrypt } from '../services/auth/encryption.service';
 import { updateXeroConfig } from '../repositories/dynamo.xeroconfig.repository';
 
 const STATE_COOKIE = 'xero_oauth_state';

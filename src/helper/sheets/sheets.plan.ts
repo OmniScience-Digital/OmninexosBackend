@@ -33,6 +33,8 @@ export function planWrites(a: {
   quoteId: string;
   desired: Partial<Record<FieldTag, string | number>>;
   allowedBusinessUnits?: readonly string[] | null; // the sheet's dropdown, when it has one
+  /** True for a freshly inserted row: labelled cells with nothing new are cleared, so the copied quote's values do not stay. */
+  clearMissing?: boolean;
 }): { writes: CellWrite[]; skipped: string[] } {
   const writes: CellWrite[] = [];
   const skipped: string[] = [];
@@ -40,7 +42,20 @@ export function planWrites(a: {
   for (const tag of FIELD_TAGS) {
     const col = a.map.cols[tag];
     const value = a.desired[tag];
-    if (col === undefined || value === undefined) continue;
+    if (col === undefined) continue;
+    if (value === undefined) {
+      if (a.clearMissing && cellText(a.current[col]) !== '') {
+        writes.push({
+          row: a.rowNumber,
+          col,
+          field: tag,
+          value: '',
+          kind: 'text',
+          from: cellText(a.current[col]),
+        });
+      }
+      continue;
+    }
 
     if (tag === 'Business Unit' && a.allowedBusinessUnits && a.allowedBusinessUnits.length > 0) {
       const ok = a.allowedBusinessUnits.find(

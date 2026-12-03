@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { ScanCommand } from "@aws-sdk/client-dynamodb";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 const FLEET_TABLE = process.env.FLEET_TABLE;
 const TASK_TABLE = process.env.TASK_TABLE;
 export const getddFleetvehicles = async () => {

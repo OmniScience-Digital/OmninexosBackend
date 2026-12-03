@@ -6,8 +6,8 @@ import { Request, Response } from 'express';
 import logger from '../utils/logger';
 import { parseCommentEvent, verifyClickUpSignature } from '../helper/ticket/clickup.webhook';
 import { ticketFlowEnabled } from '../helper/ticket/ticket.config';
-import { syncTicketByTaskId } from '../services/ticket.sync.service';
-import { ticketSyncDeps } from '../services/ticket.deps';
+import { syncTicketByTaskId } from '../services/tickets/ticket.sync.service';
+import { ticketSyncDeps } from '../services/tickets/ticket.deps';
 
 export const ticketWebhookController = async (req: Request, res: Response) => {
   const secret = process.env.CLICKUP_WEBHOOK_SECRET;

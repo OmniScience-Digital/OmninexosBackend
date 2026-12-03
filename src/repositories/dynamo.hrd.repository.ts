@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { DynamoDBClient, ScanCommand, QueryCommand } from '@aws-sdk/client-dynamodb';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service';
 
 const client = new DynamoDBClient({ region: process.env.AWS_REGION });
 

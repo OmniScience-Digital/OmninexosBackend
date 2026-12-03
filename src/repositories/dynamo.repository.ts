@@ -8,7 +8,7 @@ import {
   TransactWriteItemsCommand,
 } from '@aws-sdk/client-dynamodb';
 import { createHash } from 'crypto';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service';
 
 const CATEGORY_TABLE = process.env.CATEGORY_TABLE!;
 const SUBCATEGORY_TABLE = process.env.SUBCATEGORY_TABLE!;

@@ -1,7 +1,10 @@
 import { Request, Response } from 'express';
-import { getClickUpTask, updateClickUpBusinessUnit } from '../services/clickUpfetch.service';
+import {
+  getClickUpTask,
+  updateClickUpBusinessUnit,
+} from '../services/clickup/clickUpfetch.service';
 import { getQuoteByNumber, updateQuote } from '../repositories/dynamo.quote.repository';
-import { extractQuoteName, addClickUpComment } from '../services/xero.quote.service';
+import { extractQuoteName, addClickUpComment } from '../services/xero/xero.quote.service';
 import { extractPurchaseOrderNumber } from './xero.purchaseorder.controller';
 
 export const businessUnit_FIELD_ID = 'fdf29394-d070-4384-863c-9f2f5885061f';

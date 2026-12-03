@@ -1,6 +1,6 @@
-import { getClickUpTask, updateClickUpBusinessUnit } from "../services/clickUpfetch.service.js";
+import { getClickUpTask, updateClickUpBusinessUnit, } from "../services/clickup/clickUpfetch.service.js";
 import { getQuoteByNumber, updateQuote } from "../repositories/dynamo.quote.repository.js";
-import { extractQuoteName, addClickUpComment } from "../services/xero.quote.service.js";
+import { extractQuoteName, addClickUpComment } from "../services/xero/xero.quote.service.js";
 import { extractPurchaseOrderNumber } from "./xero.purchaseorder.controller.js";
 export const businessUnit_FIELD_ID = "fdf29394-d070-4384-863c-9f2f5885061f";
 // Allowed Business Unit option IDs from ClickUp

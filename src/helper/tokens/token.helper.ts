@@ -8,7 +8,7 @@ import {
   XeroConfigConditionFailedError,
 } from '../../repositories/dynamo.xeroconfig.repository';
 import { XeroTokenResponse } from '../../schema/xero.schema';
-import { decrypt, encrypt } from '../../services/encryption.service';
+import { decrypt, encrypt } from '../../services/auth/encryption.service';
 import { createXeroEscalationTask } from '../xero/xero.escalation'; // XERO-TAG: creates the task AND tags xero_excalation_a / _b
 import logger from '../../utils/logger';
 

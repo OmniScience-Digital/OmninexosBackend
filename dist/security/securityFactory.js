@@ -4,7 +4,7 @@ import { RedisStore } from "rate-limit-redis";
 import crypto from "crypto";
 import { resolveRateLimit } from "./policyEngine.js";
 import logger from "../utils/logger.js";
-import { client } from "../services/redis.service.js";
+import { client } from "../services/redis/redis.service.js";
 export const apiKeyAuth = () => (req, res, next) => {
     const key = req.headers["x-api-key"];
     const secret = process.env.API_SECRET_KEY;

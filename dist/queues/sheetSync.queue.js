@@ -1,4 +1,4 @@
-// src/queues/sheetSync.queue.ts  
+// src/queues/sheetSync.queue.ts
 // SHEETS: one queue for "write this quote to the sheet" jobs plus ONE reconcile run when the server starts. One worker,
 // one job at a time, so two jobs can never pick the same new row.
 import { createQueue } from "../bull/bull.redis.js";

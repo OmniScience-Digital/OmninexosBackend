@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import logger from "../utils/logger.js";
-import xeroService from "../services/xero.service.js";
-import { encrypt } from "../services/encryption.service.js";
+import xeroService from "../services/xero/xero.service.js";
+import { encrypt } from "../services/auth/encryption.service.js";
 import { updateXeroConfig } from "../repositories/dynamo.xeroconfig.repository.js";
 const STATE_COOKIE = "xero_oauth_state";
 export const xeroController = {

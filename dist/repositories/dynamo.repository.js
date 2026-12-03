@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { QueryCommand, ScanCommand, PutItemCommand, TransactWriteItemsCommand, } from "@aws-sdk/client-dynamodb";
 import { createHash } from "crypto";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 const CATEGORY_TABLE = process.env.CATEGORY_TABLE;
 const SUBCATEGORY_TABLE = process.env.SUBCATEGORY_TABLE;
 const COMPONENTS_TABLE = process.env.COMPONENTS_TABLE;

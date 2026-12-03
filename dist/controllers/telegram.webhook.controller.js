@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import logger from "../utils/logger.js";
-import { handleTelegramUpdate } from "../services/telegram.webhook.service.js";
+import { handleTelegramUpdate } from "../services/telegram/telegram.webhook.service.js";
 /**
  * Telegram bot webhook. Telegram sends the secret you chose in setWebhook as the header
  * X-Telegram-Bot-Api-Secret-Token, so only Telegram can call this. Register it with

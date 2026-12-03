@@ -2,7 +2,7 @@
 import "dotenv/config";
 import { GetItemCommand, PutItemCommand, QueryCommand, UpdateItemCommand, } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 import { INDEX, table } from "../helper/jobcard/jobcard.config.js";
 import { telegramGroupRowId } from "../helper/telegram/telegram.update.js";
 const isConditionFailed = (e) => e?.name === "ConditionalCheckFailedException";

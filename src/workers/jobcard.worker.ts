@@ -5,8 +5,8 @@ import {
   defaultDispatchDeps,
   processPendingSubmissions,
   requeueFailedSubmissions,
-} from '../services/jobcard.dispatch.service';
-import { processJobCardWrapUps } from '../services/wrapup.service';
+} from '../services/jobcards/jobcard.dispatch.service';
+import { processJobCardWrapUps } from '../services/jobcards/wrapup.service';
 
 export const jobCardWorker = createWorker('jobcard-dispatch', async () => {
   if (!jobCardFlowEnabled()) return;

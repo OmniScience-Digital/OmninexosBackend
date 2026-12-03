@@ -2,14 +2,17 @@
 // TICKETING: runs the intake and sync services on their schedules.
 import { createWorker } from '../bull/bull.redis';
 import logger from '../utils/logger';
-import { clickUpTicketApi } from '../services/ticket.clickup.service';
-import { createEscalationTask } from '../services/clickUpfetch.service';
-import { getTelegramService } from '../services/telegram.service';
+import { clickUpTicketApi } from '../services/clickup/ticket.clickup.service';
+import { createEscalationTask } from '../services/clickup/clickUpfetch.service';
+import { getTelegramService } from '../services/telegram/telegram.service';
 import * as repo from '../repositories/dynamo.ticket.repository';
-import { processSubmittedTickets, type IntakeDeps } from '../services/ticket.intake.service';
-import { syncOpenTickets } from '../services/ticket.sync.service';
-import { ticketCommonDeps, ticketSyncDeps } from '../services/ticket.deps';
-import { refreshRoster } from '../services/ticket.roster.service';
+import {
+  processSubmittedTickets,
+  type IntakeDeps,
+} from '../services/tickets/ticket.intake.service';
+import { syncOpenTickets } from '../services/tickets/ticket.sync.service';
+import { ticketCommonDeps, ticketSyncDeps } from '../services/tickets/ticket.deps';
+import { refreshRoster } from '../services/tickets/ticket.roster.service';
 import { syncWindowOpen } from '../helper/ticket/cronHours';
 import {
   GLEED_NAME,

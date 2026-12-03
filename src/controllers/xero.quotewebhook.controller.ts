@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import logger from '../utils/logger';
 import { getAccessToken } from '../helper/tokens/token.helper';
 import { XeroWebhookEvent, XeroWebhookPayload, XeroQuotesResponse } from '../schema/xero.schema';
-import { handleQuoteStatuses } from '../services/xero.quote.service';
+import { handleQuoteStatuses } from '../services/xero/xero.quote.service';
 
 const TENANT_ID = process.env.XERO_TENANT_ID!;
 

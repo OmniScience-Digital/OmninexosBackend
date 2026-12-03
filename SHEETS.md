@@ -3,12 +3,16 @@
 When a quote is created or changed in Xero (or its PO number / business unit arrives from ClickUp), the
 server writes it into the tracker, in the columns whose row 1 label says "Inserted by Omni-Nexos [...]":
 Quote Nr, Business Unit, Customer, Quote Expirey, Quote Title, Quote Total, PO Number, ItemCode.
+The ItemCode column (K) holds the PAYMENT TERMS: the description of the quote line whose item code is
+PAYMENT_TERMS_ITEM_CODE (case, spaces and underscores ignored). A label of [Payment Terms] works too.
+A quote with no such line leaves K as it is.
 
 ## .env
     GOOGLE_SHEET_ID=...               (the long text between /d/ and /edit)
     GOOGLE_SHEET_GID=...              (the number after gid= in the address)
     GOOGLE_SERVICE_ACCOUNT_B64=...    (the service account key as one base64 line)
     GOOGLE_SHEET_MODE=dry             (dry = only log what WOULD be written; live = really write)
+    PAYMENT_TERMS_ITEM_CODE=00-001-0001_Rev_0   (the item code of the payment terms line on every quote)
 
 Without the first three, nothing runs. Without GOOGLE_SHEET_MODE=live it only logs.
 
@@ -25,6 +29,10 @@ Without the first three, nothing runs. Without GOOGLE_SHEET_MODE=live it only lo
 ## Rules
 * Columns are found by the label text in row 1, never by letter. A missing or duplicated label means that
   column is not written (and is logged). If "[Quote Nr]" is missing, nothing is written and you get a ClickUp task.
+* New quotes go in at the TOP. Recommended: keep one blank row near the top with the word TEMPLATE in its Quote Nr
+  cell (checkboxes, formulas, drop-downs, this month's timing value). The new quote is inserted directly below it
+  as a copy, so staff columns start clean and the template is never used. Without a TEMPLATE row, the new row
+  copies the current top row as it is. Hide the template row if you like.
 * Rows: by Xero ID first. Rows that were already in the sheet are found by quote number with `_Rev` ignored,
   then stamped with the ID. A new quote goes in the next free row. Two possible rows = skipped and reported.
 * Only labelled cells are written, one at a time, only when the value changed, and never a blank.

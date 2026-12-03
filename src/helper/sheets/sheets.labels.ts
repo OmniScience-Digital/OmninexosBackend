@@ -8,6 +8,7 @@ const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 const CANON = new Map<string, FieldTag | typeof ID_TAG>([
   ...FIELD_TAGS.map((t) => [norm(t), t] as [string, FieldTag]),
   [norm(ID_TAG), ID_TAG],
+  [norm('Payment Terms'), 'ItemCode'], // the same column, under its clearer name
 ]);
 
 /** 0 -> "A", 25 -> "Z", 26 -> "AA". */

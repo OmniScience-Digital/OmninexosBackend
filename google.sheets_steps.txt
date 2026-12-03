@@ -30,3 +30,7 @@ Here are the steps. They take about 15 minutes.
 - **Later "permission denied" in the dry run:** that always means the sheet wasn't shared with the service account's exact email.
 
 Send me the sheet ID and the tab name, and I'll build it. The key stays with you.
+
+
+
+For the payment terms 

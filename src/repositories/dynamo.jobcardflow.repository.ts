@@ -8,7 +8,7 @@ import {
   UpdateItemCommand,
 } from '@aws-sdk/client-dynamodb';
 import { marshall, unmarshall } from '@aws-sdk/util-dynamodb';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service';
 import { INDEX, table } from '../helper/jobcard/jobcard.config';
 import { telegramGroupRowId, type GroupEvent } from '../helper/telegram/telegram.update';
 

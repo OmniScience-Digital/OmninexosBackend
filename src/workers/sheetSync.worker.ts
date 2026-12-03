@@ -6,16 +6,21 @@ import type { Job } from 'bullmq';
 import logger from '../utils/logger';
 import { createWorker } from '../bull/bull.redis';
 import { enqueueSheetSync, scheduleSheetReconcile } from '../queues/sheetSync.queue';
-import { createSheetApi, type SheetApi } from '../services/sheets.client';
+import { createSheetApi, type SheetApi } from '../services/sheets/sheets.client';
 import {
   reconcileSheet,
   syncQuoteToSheet,
   type SheetSyncDeps,
-} from '../services/sheets.sync.service';
+} from '../services/sheets/sheets.sync.service';
 import { getQuoteById, getQuoteByNumber } from '../repositories/dynamo.quote.repository';
 import { clearXeroApiEscalation, raiseXeroApiEscalation } from '../helper/tokens/token.helper';
 import { registerQuoteChangedHandler } from '../helper/sheets/sheet.trigger';
-import { WRITE_GAP_MS, missingSheetVars, sheetMode } from '../helper/sheets/sheets.config';
+import {
+  WRITE_GAP_MS,
+  missingSheetVars,
+  paymentTermsItemCode,
+  sheetMode,
+} from '../helper/sheets/sheets.config';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -23,6 +28,7 @@ let api: SheetApi | null = null;
 const deps = (mode: 'dry' | 'live'): SheetSyncDeps => ({
   api: (api ??= createSheetApi()),
   mode,
+  paymentTermsItemCode: paymentTermsItemCode(),
   getQuoteById: (id) => getQuoteById(id) as never,
   getQuoteByNumber: (n) => getQuoteByNumber(n) as never,
   enqueue: enqueueSheetSync,

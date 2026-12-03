@@ -1,12 +1,12 @@
-import "dotenv/config";
-import { QueryCommand, PutItemCommand, DeleteItemCommand } from "@aws-sdk/client-dynamodb";
-import logger from "../utils/logger.js";
-import { dynamoClient } from "../services/dynamo.service.js";
+import 'dotenv/config';
+import { QueryCommand, PutItemCommand, DeleteItemCommand } from '@aws-sdk/client-dynamodb';
+import logger from '../utils/logger.js';
+import { dynamoClient } from '../services/dynamo/dynamo.service.js';
 const TASK_TABLE = process.env.TASK_TABLE;
 export async function insertTaskService({ taskType, vehicleReg, clickupTaskId, }) {
     const now = new Date().toISOString();
     const item = {
-        __typename: { S: "TaskTable" },
+        __typename: { S: 'TaskTable' },
         id: { S: `${Date.now()}-${Math.random().toString(36).substring(2, 8)}` },
         taskType: { S: taskType },
         vehicleReg: { S: vehicleReg },
@@ -22,10 +22,10 @@ export async function deleteTaskByClickupId(clickupTaskId) {
     try {
         const queryCommand = new QueryCommand({
             TableName: TASK_TABLE,
-            IndexName: "taskTablesByClickupTaskId",
-            KeyConditionExpression: "clickupTaskId = :clickupId",
+            IndexName: 'taskTablesByClickupTaskId',
+            KeyConditionExpression: 'clickupTaskId = :clickupId',
             ExpressionAttributeValues: {
-                ":clickupId": { S: clickupTaskId },
+                ':clickupId': { S: clickupTaskId },
             },
         });
         const result = await dynamoClient.send(queryCommand);
@@ -39,7 +39,7 @@ export async function deleteTaskByClickupId(clickupTaskId) {
         for (const item of result.Items) {
             const id = item.id?.S;
             if (!id) {
-                console.warn("Item missing id.S, skipping delete:", item);
+                console.warn('Item missing id.S, skipping delete:', item);
                 continue;
             }
             const deleteCommand = new DeleteItemCommand({
@@ -52,7 +52,7 @@ export async function deleteTaskByClickupId(clickupTaskId) {
         return result.Items.length;
     }
     catch (error) {
-        console.error("Error deleting task by clickupTaskId:", error);
+        console.error('Error deleting task by clickupTaskId:', error);
         throw error;
     }
 }

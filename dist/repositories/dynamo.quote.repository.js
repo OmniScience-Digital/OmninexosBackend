@@ -2,7 +2,7 @@
 import "dotenv/config";
 import { QueryCommand, PutItemCommand, UpdateItemCommand, ScanCommand, } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 import { notifyQuoteChanged } from "../helper/sheets/sheet.trigger.js"; // SHEETS
 const QUOTE_TABLE = process.env.XERO_QUOTE_TABLE;
 export async function getQuoteByNumber(quoteNumber) {

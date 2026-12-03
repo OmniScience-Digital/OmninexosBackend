@@ -1,5 +1,5 @@
 import { createWorker } from '../bull/bull.redis';
-import { pollPurchases } from '../services/xero.Purchases.service';
+import { pollPurchases } from '../services/xero/xero.Purchases.service';
 import { Job } from 'bullmq';
 import logger from '../utils/logger';
 

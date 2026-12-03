@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { ScanCommand, UpdateItemCommand } from '@aws-sdk/client-dynamodb';
-import { dynamoClient } from '../services/dynamo.service';
+import { dynamoClient } from '../services/dynamo/dynamo.service';
 import logger from '../utils/logger';
 
 const COMPLIANCE_TABLE = process.env.COMPLIANCE_TABLE!;

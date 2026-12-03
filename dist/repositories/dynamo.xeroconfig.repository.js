@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { UpdateItemCommand, PutItemCommand, QueryCommand, ConditionalCheckFailedException, } from "@aws-sdk/client-dynamodb";
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb";
-import { dynamoClient } from "../services/dynamo.service.js";
+import { dynamoClient } from "../services/dynamo/dynamo.service.js";
 import logger from "../utils/logger.js";
 const CONFIG_TABLE = process.env.XERO_CONFIG_TABLE;
 export const getXeroConfig = async (tenantId) => {
